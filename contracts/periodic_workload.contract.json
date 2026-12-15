@@ -1,0 +1,15 @@
+{
+ "format": "qrt-trust-contract/1",
+ "contract_id": "qrt-periodic-5ms-v1",
+ "description": "Example contract for the periodic SCHED_FIFO workload (target/qrt_workload.c, -p 10000 -d 5000 -w 2000).",
+ "workload": {"name": "qrt_workload"},
+ "deadlines": {"internal_ns": 5000000, "external_ns": 6000000},
+ "boundaries": {"internal": "internal_release_to_completion", "external": "external_host_request_to_response"},
+ "required_evidence": ["guest_trace", "host_trace", "clock_alignment", "vcpu_mapping", "overhead_study"],
+ "environment": {"type": "virtualized_qemu", "claims_bare_metal": false},
+ "max_alignment_halfwidth_ns": 500000,
+ "trace_completeness": {"guest_buffers_contiguous": true, "host_lost_events_max": 0},
+ "allowed_conclusions": ["INTERNAL_DEADLINE_COMPLIANCE", "EXTERNAL_RESPONSE_DEADLINE_COMPLIANCE", "APPLICATION_REGRESSION", "HOST_INTERFERENCE", "MIXED_INTERFERENCE"],
+ "repair_budget": {"max_runs": 3, "max_seconds": 600},
+ "ci_policy": {"required_claims": ["INTERNAL_DEADLINE_COMPLIANCE"], "fail_on_refuted": true, "inconclusive_on_unsupported": true, "min_qualified_fraction": 0.9}
+}

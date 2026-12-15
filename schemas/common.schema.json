@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/common.schema.json",
+  "title": "QRT-Trust shared definitions (schema family qrt-trust/1.0)",
+  "$defs": {
+    "schema_version": {"const": "qrt-trust/1.0"},
+    "id": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "data_state": {
+      "description": "How a value came to exist. 'unavailable' means no value; it is never replaced by a default.",
+      "enum": ["measured", "derived", "synthetic", "unavailable"]
+    },
+    "present_state": {"enum": ["measured", "derived", "synthetic"]},
+    "tri_state": {"enum": ["yes", "no", "unknown"]},
+    "clock_domain": {
+      "enum": ["GUEST_CLOCKCYCLES", "GUEST_KTRACE", "HOST_FTRACE", "HOST_MONOTONIC", "HOST_REALTIME", "HOST_NORMALIZED"]
+    },
+    "unit": {"enum": ["ns", "us", "ms", "s", "cycles", "ticks"]},
+    "unavailable": {
+      "type": "object", "required": ["state", "reason"], "additionalProperties": false,
+      "properties": {"state": {"const": "unavailable"}, "reason": {"type": "string", "minLength": 1}}
+    },
+    "provenance": {
+      "type": "object", "required": ["state", "source"], "additionalProperties": false,
+      "properties": {
+        "state": {"$ref": "#/$defs/present_state"},
+        "source": {"type": "string", "minLength": 1},
+        "source_file": {"type": "string"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "tool": {"type": "string"},
+        "tool_version": {"type": "string"},
+        "derived_from": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
+        "note": {"type": "string"}
+      },
+      "if": {"properties": {"state": {"const": "derived"}}, "required": ["state"]},
+      "then": {"required": ["derived_from"]}
+    },
+    "raw_time": {
+      "description": "Original timestamp exactly as captured, with its original unit.",
+      "type": "object", "required": ["value", "unit"], "additionalProperties": false,
+      "properties": {"value": {"type": "number"}, "unit": {"$ref": "#/$defs/unit"}}
+    },
+    "timestamp": {
+      "description": "raw is always preserved. ns is the normalized integer-nanosecond value and is null iff ns_state is 'unavailable'.",
+      "type": "object", "required": ["clock_domain", "raw", "ns", "ns_state"], "additionalProperties": false,
+      "properties": {
+        "clock_domain": {"$ref": "#/$defs/clock_domain"},
+        "raw": {"$ref": "#/$defs/raw_time"},
+        "ns": {"type": ["integer", "null"]},
+        "ns_state": {"$ref": "#/$defs/data_state"}
+      },
+      "if": {"properties": {"ns_state": {"const": "unavailable"}}, "required": ["ns_state"]},
+      "then": {"properties": {"ns": {"type": "null"}}},
+      "else": {"properties": {"ns": {"type": "integer"}}}
+    },
+    "timestamp_or_unavailable": {
+      "oneOf": [{"$ref": "#/$defs/timestamp"}, {"$ref": "#/$defs/unavailable"}]
+    },
+    "ns_quantity": {
+      "type": "object", "required": ["state", "unit", "value"], "additionalProperties": false,
+      "properties": {
+        "state": {"$ref": "#/$defs/data_state"},
+        "unit": {"const": "ns"},
+        "value": {"type": ["integer", "null"]},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "if": {"properties": {"state": {"const": "unavailable"}}, "required": ["state"]},
+      "then": {"required": ["reason"], "properties": {"value": {"type": "null"}}},
+      "else": {"properties": {"value": {"type": "integer"}}}
+    },
+    "bounds": {
+      "description": "Inclusive lower/upper bound in ns, or explicitly unavailable.",
+      "oneOf": [
+        {
+          "type": "object", "required": ["lower_ns", "upper_ns"], "additionalProperties": false,
+          "properties": {"lower_ns": {"type": "integer", "minimum": 0}, "upper_ns": {"type": "integer", "minimum": 0}}
+        },
+        {"$ref": "#/$defs/unavailable"}
+      ]
+    },
+    "classification": {
+      "enum": ["APPLICATION", "GUEST_SCHEDULING", "HOST_INTERFERENCE", "MIXED", "EMULATION_OR_TIMER_SUSPECTED", "NO_ATTRIBUTED_INTERFERENCE", "UNKNOWN"]
+    },
+    "outcome": {"enum": ["PASS", "FAIL", "NOT_EVALUABLE"]}
+  }
+}

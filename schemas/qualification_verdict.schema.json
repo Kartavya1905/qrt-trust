@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/qualification_verdict.schema.json",
+  "title": "Qualification verdict",
+  "description": "Four independent fields: observed_outcome, attribution, qualification, scope. QUALIFIED requires every evidence_basis item to be 'yes'. A qualified result is not a hardware certification.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "sample_id", "observed_outcome", "attribution", "qualification", "evidence_basis", "scope", "reasons", "confidence_conditions", "limitations", "analysis_config_sha256", "input_hashes", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "sample_id": {"$ref": "common.schema.json#/$defs/id"},
+    "observed_outcome": {"$ref": "common.schema.json#/$defs/outcome"},
+    "attribution": {"$ref": "common.schema.json#/$defs/classification"},
+    "qualification": {"enum": ["QUALIFIED", "HOST_CONTAMINATED", "MIXED", "UNQUALIFIED"]},
+    "evidence_basis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["guest_trace_complete", "host_trace_complete", "vcpu_mapping_valid", "clock_alignment_acceptable", "overhead_acceptable", "no_unresolved_host_interference"],
+      "properties": {
+        "guest_trace_complete": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "host_trace_complete": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "vcpu_mapping_valid": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "clock_alignment_acceptable": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "overhead_acceptable": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "no_unresolved_host_interference": {"$ref": "common.schema.json#/$defs/tri_state"}
+      }
+    },
+    "scope": {
+      "type": "object", "required": ["environment", "declared_purpose", "not_hardware_certification"], "additionalProperties": false,
+      "properties": {
+        "environment": {"const": "virtualized_qemu"},
+        "declared_purpose": {"type": "string", "minLength": 1},
+        "not_hardware_certification": {"const": true}
+      }
+    },
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "confidence_conditions": {"type": "array", "items": {"type": "string"}, "description": "Explicit evidence conditions, not a probability."},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "analysis_config_sha256": {"$ref": "common.schema.json#/$defs/sha256"},
+    "input_hashes": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/sha256"}},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  },
+  "if": {"properties": {"qualification": {"const": "QUALIFIED"}}, "required": ["qualification"]},
+  "then": {
+    "properties": {
+      "evidence_basis": {
+        "properties": {
+          "guest_trace_complete": {"const": "yes"}, "host_trace_complete": {"const": "yes"},
+          "vcpu_mapping_valid": {"const": "yes"}, "clock_alignment_acceptable": {"const": "yes"},
+          "overhead_acceptable": {"const": "yes"}, "no_unresolved_host_interference": {"const": "yes"}
+        }
+      }
+    }
+  }
+}

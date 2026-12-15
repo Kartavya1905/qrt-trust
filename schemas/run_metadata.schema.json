@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/run_metadata.schema.json",
+  "title": "Run metadata",
+  "description": "Describes one capture. 'interventions' records what the experimenter attempted; it is ground-truth bookkeeping and MUST NOT be read by the classifier (label leakage).",
+  "type": "object",
+  "required": ["schema_version", "run_id", "created_utc", "scenario", "is_synthetic", "host", "qemu", "guest", "clock_domains_available", "files", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "created_utc": {"type": "string", "minLength": 1},
+    "scenario": {"type": "string", "minLength": 1},
+    "is_synthetic": {"type": "boolean"},
+    "host": {
+      "type": "object", "additionalProperties": false,
+      "required": ["environment", "os", "kernel", "cpu_model", "logical_cpus", "nested_virtualization"],
+      "properties": {
+        "environment": {"enum": ["native_linux", "wsl2", "vm", "other"]},
+        "os": {"type": "string"}, "kernel": {"type": "string"}, "cpu_model": {"type": "string"},
+        "logical_cpus": {"type": "integer", "minimum": 1},
+        "nested_virtualization": {"$ref": "common.schema.json#/$defs/tri_state"}
+      }
+    },
+    "qemu": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "accelerator", "smp", "memory_mb", "command_line"],
+      "properties": {
+        "version": {"type": "string"}, "accelerator": {"enum": ["kvm", "tcg", "mshv", "unknown"]},
+        "smp": {"type": "integer", "minimum": 1}, "memory_mb": {"type": "integer", "minimum": 1},
+        "command_line": {"type": "string"}
+      }
+    },
+    "guest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["os", "version", "kernel_image", "cpus"],
+      "properties": {
+        "os": {"type": "string"}, "version": {"type": "string"}, "kernel_image": {"type": "string"},
+        "cpus": {"type": "integer", "minimum": 1}, "image_sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+      }
+    },
+    "clock_domains_available": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/clock_domain"}},
+    "tool_versions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["path", "role", "sha256"], "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "role": {"enum": ["guest_trace", "host_trace", "workload_export", "sync_exchange", "qmp_log", "other"]},
+          "sha256": {"$ref": "common.schema.json#/$defs/sha256"}
+        }
+      }
+    },
+    "interventions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["kind", "target", "intended_only"], "additionalProperties": false,
+        "properties": {
+          "kind": {"type": "string"}, "target": {"enum": ["host", "guest", "application", "evidence"]},
+          "parameters": {"type": "object"},
+          "intended_only": {"const": true, "description": "An attempted injection is not verified interference."}
+        }
+      }
+    },
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  }
+}

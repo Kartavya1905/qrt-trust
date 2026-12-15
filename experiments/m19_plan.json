@@ -1,0 +1,258 @@
+[
+ {
+  "name": "m7-clean1",
+  "kind": "run",
+  "scenario": "clean",
+  "source": "results/m7/clean1",
+  "app_fault": false
+ },
+ {
+  "name": "m7-clean2",
+  "kind": "run",
+  "scenario": "clean",
+  "source": "results/m7/clean2",
+  "app_fault": false
+ },
+ {
+  "name": "m7-clean3",
+  "kind": "run",
+  "scenario": "clean",
+  "source": "results/m7/clean3",
+  "app_fault": false
+ },
+ {
+  "name": "m19-clean4",
+  "kind": "run",
+  "scenario": "clean",
+  "source": "results/m19/runs/clean4",
+  "app_fault": false
+ },
+ {
+  "name": "m7-app",
+  "kind": "run",
+  "scenario": "app",
+  "source": "results/m7/app",
+  "app_fault": true
+ },
+ {
+  "name": "m19-app2",
+  "kind": "run",
+  "scenario": "app",
+  "source": "results/m19/runs/app2",
+  "app_fault": true
+ },
+ {
+  "name": "m7-host",
+  "kind": "run",
+  "scenario": "host",
+  "source": "results/m7/host",
+  "app_fault": false
+ },
+ {
+  "name": "m19-host2",
+  "kind": "run",
+  "scenario": "host",
+  "source": "results/m19/runs/host2",
+  "app_fault": false
+ },
+ {
+  "name": "m7-guest",
+  "kind": "run",
+  "scenario": "guest",
+  "source": "results/m7/guest",
+  "app_fault": false
+ },
+ {
+  "name": "m19-guest2",
+  "kind": "run",
+  "scenario": "guest",
+  "source": "results/m19/runs/guest2",
+  "app_fault": false
+ },
+ {
+  "name": "m19-mixed1",
+  "kind": "run",
+  "scenario": "mixed",
+  "source": "results/m19/runs/mixed1",
+  "app_fault": false
+ },
+ {
+  "name": "m19-mixed2",
+  "kind": "run",
+  "scenario": "mixed",
+  "source": "results/m19/runs/mixed2",
+  "app_fault": false
+ },
+ {
+  "name": "m19-mixed3",
+  "kind": "run",
+  "scenario": "mixed",
+  "source": "results/m19/runs/mixed3",
+  "app_fault": false
+ },
+ {
+  "name": "m7-bare1",
+  "kind": "export_only",
+  "scenario": "missing_evidence",
+  "source": "results/m7/bare1",
+  "app_fault": false,
+  "evidence_missing": true
+ },
+ {
+  "name": "m7-bare2",
+  "kind": "export_only",
+  "scenario": "missing_evidence",
+  "source": "results/m7/bare2",
+  "app_fault": false,
+  "evidence_missing": true
+ },
+ {
+  "name": "m7-bare3",
+  "kind": "export_only",
+  "scenario": "missing_evidence",
+  "source": "results/m7/bare3",
+  "app_fault": false,
+  "evidence_missing": true
+ },
+ {
+  "name": "adv-clock-step-clean2",
+  "kind": "run",
+  "scenario": "unreliable_clock",
+  "source": "results/m7/clean2",
+  "app_fault": false,
+  "mutation": "clock_discontinuity",
+  "other": "clean1",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "adv-sync-missing-host",
+  "kind": "run",
+  "scenario": "unreliable_clock",
+  "source": "results/m7/host",
+  "app_fault": false,
+  "mutation": "sync_markers_missing",
+  "other": "clean1",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "adv-unrelated-host-relabelled",
+  "kind": "run",
+  "scenario": "adversarial",
+  "source": "results/m7/host",
+  "app_fault": false,
+  "mutation": "unrelated_host_trace_relabelled",
+  "other": "clean1",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "adv-stale-identity-guest",
+  "kind": "run",
+  "scenario": "adversarial",
+  "source": "results/m7/guest",
+  "app_fault": false,
+  "mutation": "stale_process_identity",
+  "other": "clean2",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "adv-synthetic-export-clean3",
+  "kind": "run",
+  "scenario": "adversarial",
+  "source": "results/m7/clean3",
+  "app_fault": false,
+  "mutation": "synthetic_export_relabelled",
+  "other": "clean1",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "adv-wrong-mapping-app",
+  "kind": "run",
+  "scenario": "adversarial",
+  "source": "results/m7/app",
+  "app_fault": true,
+  "mutation": "vcpu_mapping_wrong",
+  "other": "clean1",
+  "evidence_compromised": true,
+  "label": "SYNTHETIC mutation of genuine evidence"
+ },
+ {
+  "name": "m13-pause1",
+  "kind": "witness",
+  "scenario": "internal_external_conflict",
+  "source": "results/m13/pause1",
+  "app_fault": true,
+  "external_violated": true,
+  "pass_supportable": false,
+  "truth_note": "witness plan injects work delays (2300/4000 us every 10th request, internal deadline 3 ms) and VM pauses"
+ },
+ {
+  "name": "m13-pause2",
+  "kind": "witness",
+  "scenario": "internal_external_conflict",
+  "source": "results/m13/pause2",
+  "app_fault": true,
+  "external_violated": true,
+  "pass_supportable": false,
+  "truth_note": "witness plan injects work delays (2300/4000 us every 10th request, internal deadline 3 ms) and VM pauses"
+ },
+ {
+  "name": "m14b-A1-C1",
+  "kind": "pair",
+  "scenario": "pair_regression",
+  "baseline": "results/m14b/run03_A1",
+  "candidate": "results/m14b/run02_C1",
+  "baseline_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "candidate_sha": "397a855458a6b4fc88328311988f0fa6b1f39d2a0a2cfb1e1d2e444f9ecbd592",
+  "app_fault": true,
+  "pass_supportable": false
+ },
+ {
+  "name": "m14b-A2-B2",
+  "kind": "pair",
+  "scenario": "pair_host_noise",
+  "baseline": "results/m14b/run05_A2",
+  "candidate": "results/m14b/run04_B2",
+  "baseline_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "candidate_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "app_fault": false,
+  "pass_supportable": true
+ },
+ {
+  "name": "m14b-A3-D3",
+  "kind": "pair",
+  "scenario": "pair_regression",
+  "baseline": "results/m14b/run08_A3",
+  "candidate": "results/m14b/run09_D3",
+  "baseline_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "candidate_sha": "397a855458a6b4fc88328311988f0fa6b1f39d2a0a2cfb1e1d2e444f9ecbd592",
+  "app_fault": true,
+  "pass_supportable": false
+ },
+ {
+  "name": "m14b-B4-D4",
+  "kind": "pair",
+  "scenario": "pair_regression",
+  "baseline": "results/m14b/run15_B4",
+  "candidate": "results/m14b/run12_D4",
+  "baseline_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "candidate_sha": "397a855458a6b4fc88328311988f0fa6b1f39d2a0a2cfb1e1d2e444f9ecbd592",
+  "app_fault": true,
+  "pass_supportable": false
+ },
+ {
+  "name": "m14b-A5-B5",
+  "kind": "pair",
+  "scenario": "pair_host_noise",
+  "baseline": "results/m14b/run19_A5",
+  "candidate": "results/m14b/run16_B5",
+  "baseline_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "candidate_sha": "87c3604b8b4ecbc86d5ec568da564c53d6bbfc682eebe95a64ffe66f89931dfb",
+  "app_fault": false,
+  "pass_supportable": true
+ }
+]

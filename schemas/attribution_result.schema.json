@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/attribution_result.schema.json",
+  "title": "Attribution result (one job)",
+  "description": "Observed interference overlap is not proof of contribution to lateness; lateness_contribution records which claim is made.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "sample_id", "classification", "supporting_evidence", "intervals", "bounds", "evidence_quality", "unresolved_alternatives", "abstention_reason", "lateness_contribution", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "sample_id": {"$ref": "common.schema.json#/$defs/id"},
+    "classification": {"$ref": "common.schema.json#/$defs/classification"},
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["kind", "ref", "description"], "additionalProperties": false,
+        "properties": {"kind": {"type": "string"}, "ref": {"$ref": "common.schema.json#/$defs/id"}, "description": {"type": "string"}}
+      }
+    },
+    "intervals": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/id"}},
+    "bounds": {
+      "type": "object", "additionalProperties": false,
+      "required": ["guest_scheduling", "host_descheduled", "host_blocked", "emulation_or_timer", "application", "unexplained"],
+      "properties": {
+        "guest_scheduling": {"$ref": "common.schema.json#/$defs/bounds"},
+        "host_descheduled": {"$ref": "common.schema.json#/$defs/bounds"},
+        "host_blocked": {"$ref": "common.schema.json#/$defs/bounds"},
+        "emulation_or_timer": {"$ref": "common.schema.json#/$defs/bounds"},
+        "application": {"$ref": "common.schema.json#/$defs/bounds"},
+        "unexplained": {"$ref": "common.schema.json#/$defs/bounds"}
+      }
+    },
+    "evidence_quality": {"enum": ["COMPLETE", "PARTIAL", "INSUFFICIENT"]},
+    "unresolved_alternatives": {"type": "array", "items": {"type": "string"}},
+    "abstention_reason": {"type": ["string", "null"]},
+    "lateness_contribution": {"enum": ["NOT_ESTABLISHED", "BOUNDED_BY_OVERLAP"]},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  },
+  "if": {"properties": {"classification": {"const": "UNKNOWN"}}, "required": ["classification"]},
+  "then": {"properties": {"abstention_reason": {"type": "string", "minLength": 1}}}
+}

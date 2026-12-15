@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/deadline_measurement.schema.json",
+  "title": "Deadline measurement (one job)",
+  "description": "observed_outcome is derived from the raw timestamps only. An observed FAIL is never changed by any later stage.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "sample_id", "task_id", "release_time", "start_time", "completion_time", "deadline_time", "period_ns", "relative_deadline_ns", "priority", "pid", "tid", "guest_cpu", "response_time", "lateness", "observed_outcome", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "sample_id": {"$ref": "common.schema.json#/$defs/id"},
+    "task_id": {"$ref": "common.schema.json#/$defs/id"},
+    "release_time": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "start_time": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "completion_time": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "deadline_time": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "period_ns": {"type": "integer", "minimum": 1},
+    "relative_deadline_ns": {"type": "integer", "minimum": 1},
+    "priority": {"type": "integer"},
+    "pid": {"type": "integer"},
+    "tid": {"type": "integer"},
+    "guest_cpu": {"type": ["integer", "null"]},
+    "response_time": {"$ref": "common.schema.json#/$defs/ns_quantity"},
+    "lateness": {"description": "completion - deadline; positive means late.", "$ref": "common.schema.json#/$defs/ns_quantity"},
+    "observed_outcome": {"$ref": "common.schema.json#/$defs/outcome"},
+    "outcome_basis": {"type": "string"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  }
+}

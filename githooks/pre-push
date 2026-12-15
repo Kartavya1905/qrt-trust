@@ -1,0 +1,8 @@
+#!/bin/sh
+# Licence safeguard: refuse to publish real QNX evaluation evidence (docs/LICENSE_COMPLIANCE.md). Fails closed.
+G="$(git rev-parse --show-toplevel)/tools/check_publication.py"
+for P in python3 python py; do
+  if command -v "$P" >/dev/null 2>&1 && "$P" -c "import sys" >/dev/null 2>&1; then exec "$P" "$G"; fi
+done
+echo "publication guard: no Python interpreter found - push blocked" >&2
+exit 1

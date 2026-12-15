@@ -1,0 +1,8 @@
+githooks/* text eol=lf
+*.sh text eol=lf
+# Evidence must be byte-exact on every platform (hashes, passports, recomputation): never convert line endings.
+results/** -text
+ui/reports/** -text
+schemas/** -text
+contracts/** -text
+docs/demo/** -text

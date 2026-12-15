@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# large raw binary traces of the M5/M7 runs (derived text + sha256 hashes are kept; M0-M4 raw traces are kept because tests re-parse them)
+results/m5/*/guest.kev
+results/m5/*/host/host.dat
+results/m7/*/guest.kev
+results/m7/*/host/host.dat
+# --- Licence safeguard (docs/LICENSE_COMPLIANCE.md): real QNX evaluation evidence from M13 on stays LOCAL ---
+results/m1[3-9]*/
+results/m2[0-9]*/
+docs/private/
+*.kev
+guest.txt
+guest.txt.gz
+# M18 passports and packages (contain or derive from real QNX evaluation results)
+*.passport.json
+*.public.json
+*.qrtpkg.zip
+# M20 judge output (generated locally; --local output contains restricted evidence)
+judge_out/
+
+# P2 (owner decision 2026-12-14): all real QNX evidence is local only until BlackBerry gives written permission.
+/results/
+/ui/reports/

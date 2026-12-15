@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/host_event.schema.json",
+  "title": "Host (Linux) event",
+  "type": "object",
+  "required": ["schema_version", "event_id", "run_id", "source", "kind", "timestamp", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "event_id": {"$ref": "common.schema.json#/$defs/id"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "source": {"enum": ["host_ftrace", "host_qmp", "host_sync", "host_tool"]},
+    "kind": {"enum": ["SCHED_SWITCH", "SCHED_WAKEUP", "SCHED_MIGRATE", "KVM_ENTRY", "KVM_EXIT", "SYNC_MARKER", "TRACE_BOUNDARY", "TRACE_LOSS", "OTHER"]},
+    "timestamp": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "host_cpu": {"type": ["integer", "null"]},
+    "tid": {"type": ["integer", "null"], "description": "Task the event concerns, in the TRACE's PID namespace."},
+    "comm": {"type": "string"},
+    "prev_tid": {"type": ["integer", "null"]},
+    "next_tid": {"type": ["integer", "null"]},
+    "prev_state": {"type": "string", "description": "Raw ftrace prev_state letter(s), e.g. R, S, D."},
+    "dest_cpu": {"type": ["integer", "null"]},
+    "payload": {"type": "object"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "SCHED_SWITCH"}}, "required": ["kind"]},
+      "then": {"required": ["host_cpu", "prev_tid", "next_tid", "prev_state"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "SCHED_WAKEUP"}}, "required": ["kind"]},
+      "then": {"required": ["tid", "host_cpu"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "SCHED_MIGRATE"}}, "required": ["kind"]},
+      "then": {"required": ["tid", "host_cpu", "dest_cpu"]}
+    }
+  ]
+}

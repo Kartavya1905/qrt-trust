@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/guest_event.schema.json",
+  "title": "Guest (QNX) event",
+  "type": "object",
+  "required": ["schema_version", "event_id", "run_id", "source", "kind", "timestamp", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "event_id": {"$ref": "common.schema.json#/$defs/id"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "source": {"enum": ["qnx_kernel_trace", "qnx_app_marker", "qnx_sync", "qnx_tool"]},
+    "kind": {"enum": ["THREAD_STATE", "APP_RELEASE", "APP_START", "APP_COMPLETE", "SYNC_MARKER", "TRACE_BOUNDARY", "TRACE_LOSS", "OTHER"]},
+    "timestamp": {"$ref": "common.schema.json#/$defs/timestamp"},
+    "guest_cpu": {"type": ["integer", "null"]},
+    "pid": {"type": ["integer", "null"]},
+    "tid": {"type": ["integer", "null"]},
+    "thread_name": {"type": "string"},
+    "state": {"enum": ["READY", "RUNNING", "BLOCKED", "OTHER"]},
+    "raw_name": {"type": "string", "description": "Original event/state name from the source trace."},
+    "payload": {"type": "object"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  },
+  "if": {"properties": {"kind": {"const": "THREAD_STATE"}}, "required": ["kind"]},
+  "then": {"required": ["state", "tid"], "properties": {"tid": {"type": "integer"}}}
+}

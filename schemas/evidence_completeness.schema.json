@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/evidence_completeness.schema.json",
+  "title": "Evidence completeness",
+  "description": "Unknown stays 'unknown' or 'unavailable'; nothing is defaulted to zero losses or full coverage.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "guest_trace", "host_trace", "vcpu_mapping", "clock_alignment", "sync_markers", "workload_samples", "missing", "provenance"],
+  "additionalProperties": false,
+  "$defs": {
+    "trace_coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["present", "lost_events", "coverage_start", "coverage_end"],
+      "properties": {
+        "present": {"$ref": "common.schema.json#/$defs/tri_state"},
+        "lost_events": {
+          "oneOf": [{"type": "integer", "minimum": 0}, {"$ref": "common.schema.json#/$defs/unavailable"}]
+        },
+        "coverage_start": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+        "coverage_end": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "guest_trace": {"$ref": "#/$defs/trace_coverage"},
+    "host_trace": {"$ref": "#/$defs/trace_coverage"},
+    "vcpu_mapping": {"$ref": "common.schema.json#/$defs/tri_state"},
+    "clock_alignment": {"$ref": "common.schema.json#/$defs/tri_state"},
+    "sync_markers": {
+      "type": "object", "required": ["count", "required_min"], "additionalProperties": false,
+      "properties": {"count": {"type": "integer", "minimum": 0}, "required_min": {"type": "integer", "minimum": 0}}
+    },
+    "workload_samples": {
+      "type": "object", "required": ["count"], "additionalProperties": false,
+      "properties": {"count": {"type": "integer", "minimum": 0}, "expected": {"type": "integer", "minimum": 0}}
+    },
+    "missing": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  }
+}

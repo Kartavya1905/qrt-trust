@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/interval.schema.json",
+  "title": "Normalized interval",
+  "description": "A half-open [start_ns, end_ns) interval in one clock domain, with explicit boundary uncertainty. 'gap' coverage marks time with no evidence; it is never filled with an inferred state.",
+  "type": "object",
+  "required": ["schema_version", "interval_id", "run_id", "layer", "subject", "state", "coverage", "clock_domain", "start_ns", "end_ns", "uncertainty", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "interval_id": {"$ref": "common.schema.json#/$defs/id"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "layer": {"enum": ["guest", "host"]},
+    "subject": {
+      "type": "object", "required": ["kind", "id"], "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["guest_thread", "guest_cpu", "workload_job", "host_thread", "vcpu"]},
+        "id": {"$ref": "common.schema.json#/$defs/id"}
+      }
+    },
+    "state": {"enum": ["RUNNING", "READY", "RUNNABLE", "BLOCKED", "UNKNOWN"]},
+    "coverage": {"enum": ["observed", "inferred", "gap"]},
+    "clock_domain": {"$ref": "common.schema.json#/$defs/clock_domain"},
+    "start_ns": {"type": "integer"},
+    "end_ns": {"type": "integer"},
+    "uncertainty": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["start_minus_ns", "start_plus_ns", "end_minus_ns", "end_plus_ns"],
+          "properties": {
+            "start_minus_ns": {"type": "integer", "minimum": 0}, "start_plus_ns": {"type": "integer", "minimum": 0},
+            "end_minus_ns": {"type": "integer", "minimum": 0}, "end_plus_ns": {"type": "integer", "minimum": 0},
+            "basis": {"enum": ["guaranteed", "empirical"]}
+          }
+        },
+        {"$ref": "common.schema.json#/$defs/unavailable"}
+      ]
+    },
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  }
+}

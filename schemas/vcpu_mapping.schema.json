@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/vcpu_mapping.schema.json",
+  "title": "Guest vCPU to host thread mapping",
+  "description": "QMP thread-id and the thread id seen in the host trace can differ (e.g. WSL2 PID namespace); the translation and its verification are recorded explicitly.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "qemu_pid_qmp", "vcpu_index", "tid_qmp", "tid_host_trace", "tid_translation", "verification", "accelerator", "captured_at", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "qemu_pid_qmp": {"type": "integer"},
+    "vcpu_index": {"type": "integer", "minimum": 0},
+    "tid_qmp": {"type": "integer"},
+    "tid_host_trace": {"type": ["integer", "null"]},
+    "tid_translation": {
+      "type": "object", "required": ["method", "offset"], "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["identity", "pid_namespace_offset", "comm_match", "kvm_event_match", "none"]},
+        "offset": {"type": ["integer", "null"]}
+      }
+    },
+    "verification": {
+      "type": "object", "required": ["state", "method"], "additionalProperties": false,
+      "properties": {
+        "state": {"enum": ["verified", "unverified", "contradicted"]},
+        "method": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string"}
+      }
+    },
+    "accelerator": {"enum": ["kvm", "tcg", "mshv", "unknown"]},
+    "captured_at": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  },
+  "if": {
+    "properties": {"verification": {"properties": {"state": {"const": "verified"}}, "required": ["state"]}},
+    "required": ["verification"]
+  },
+  "then": {"properties": {"tid_host_trace": {"type": "integer"}}}
+}

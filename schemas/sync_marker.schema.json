@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qrt-trust/sync_marker.schema.json",
+  "title": "Clock synchronization exchange",
+  "description": "One request/response exchange. host_tx -> guest_rx -> guest_tx -> host_rx. Any boundary that was not observed is explicitly unavailable.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "sync_id", "seq", "initiator", "channel", "host_tx", "guest_rx", "guest_tx", "host_rx", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "run_id": {"$ref": "common.schema.json#/$defs/id"},
+    "sync_id": {"$ref": "common.schema.json#/$defs/id"},
+    "seq": {"type": "integer", "minimum": 0},
+    "initiator": {"enum": ["host", "guest"]},
+    "channel": {"type": "string", "minLength": 1},
+    "host_tx": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "guest_rx": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "guest_tx": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "host_rx": {"$ref": "common.schema.json#/$defs/timestamp_or_unavailable"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"}
+  }
+}

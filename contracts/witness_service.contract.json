@@ -1,0 +1,15 @@
+{
+ "format": "qrt-trust-contract/1",
+ "contract_id": "qrt-witness-6ms-external-v1",
+ "description": "Example contract for the request/response witness workload (target/qrt_witness.c): external response deadline.",
+ "workload": {"name": "qrt_witness", "binary_sha256": "bd15d6a98798ce871aec9ae701d9c17877c80cfa2dc452c420f0b8cfc603cb5f"},
+ "deadlines": {"internal_ns": 3000000, "guest_ns": 4000000, "external_ns": 6000000},
+ "boundaries": {"internal": "internal_release_to_completion", "external": "external_host_request_to_response"},
+ "required_evidence": ["witness"],
+ "environment": {"type": "virtualized_qemu", "claims_bare_metal": false},
+ "max_alignment_halfwidth_ns": 500000,
+ "trace_completeness": {"guest_buffers_contiguous": true, "host_lost_events_max": 0},
+ "allowed_conclusions": ["INTERNAL_DEADLINE_COMPLIANCE", "EXTERNAL_RESPONSE_DEADLINE_COMPLIANCE"],
+ "repair_budget": {"max_runs": 1, "max_seconds": 120},
+ "ci_policy": {"required_claims": ["EXTERNAL_RESPONSE_DEADLINE_COMPLIANCE"], "fail_on_refuted": true, "inconclusive_on_unsupported": true}
+}
