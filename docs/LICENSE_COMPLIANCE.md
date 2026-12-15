@@ -164,4 +164,4 @@ The goal is a public repository whose every reachable and cached object is free 
 
 **Executed 2026-12-15 (owner chose step 2 + option 4a).**
 - **Local rebuild:** history was rebuilt as one root commit. The backup branch, the `v1-baseline` tag, the stale remote-tracking refs and the reflog were removed, and unreachable objects were pruned. Before that, the full previous history was saved in the private bundle.
-- **Remote:** the owner deletes and recreates the GitHub repository, then pushes the clean `main`. Record the date of the push here.
+- **Remote (done 2026-12-15):** the owner deleted the GitHub repository and recreated it empty. The clean `main` (one commit) and tag `v2.0.0-rc1` were pushed the same day. Checked through the GitHub API: one branch, one commit, MIT licence detected, no restricted paths, and the old head commit no longer resolves. The previous history exists only in the private bundle.
