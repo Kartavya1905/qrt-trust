@@ -6,7 +6,7 @@ The full validation log and the recorded evidence are kept privately by the auth
 - **Your own measurements:** run the codelab (Part B) on your own QNX 8.0 target.
 
 ## How the tool was validated against real QNX 8.0 (outcomes withheld)
-Outcomes of these real-QNX evaluations, including qualitative ones, are withheld until permission is granted.
+Outcomes of these real-QNX evaluations, including qualitative ones, are withheld, following QNX's guidance (2026-12-14) that public benchmarks are not permitted.
 
 | milestone | what was checked on a real QNX 8.0 guest (QEMU 10.2.1, KVM, WSL2) |
 |---|---|

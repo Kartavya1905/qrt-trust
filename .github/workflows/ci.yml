@@ -10,12 +10,17 @@ jobs:
       - run: python -m pip install pytest
       - name: unit + recorded-evidence tests (live tracing tests skip without root/tracefs)
         run: python -m pytest -q -p no:cacheprovider tests
-      - name: gate behaves as documented on recorded real runs
+      - name: judge passes on SYNTHETIC fixtures (recorded evidence is private; see docs/LICENSE_COMPLIANCE.md)
         working-directory: host
         run: |
-          set +e
-          for pair in "m7/app:1" "m7/host:3" "m7/guest:1" "m7/clean2:3"; do
-            d=${pair%%:*}; want=${pair##*:}
-            PYTHONPATH=. python -m qrt_trust gate --verdicts ../results/$d/qualify/verdicts.jsonl > /dev/null; got=$?
-            echo "$d exit=$got want=$want"; [ "$got" = "$want" ] || exit 1
-          done
+          PYTHONPATH=. python -m qrt_trust judge --out /tmp/judge > /tmp/judge.json
+          cat /tmp/judge.json
+          grep -q '"recorded_evidence": false' /tmp/judge.json
+      - name: synthetic demo page is reproducible
+        working-directory: host
+        run: |
+          PYTHONPATH=. python -m qrt_trust judge --demo --out /tmp/demo > /dev/null
+          cmp /tmp/demo/index.html ../docs/demo/index.html
+      - name: publication guard - no restricted evidence in the tree
+        run: |
+          python -c "import subprocess,sys; sys.path.insert(0,'tools'); import check_publication as c; f=subprocess.run(['git','ls-files'],capture_output=True,text=True,check=True).stdout.split(); b=c.blocked(f); print(len(f),'files,',len(b),'restricted'); sys.exit(1 if b else 0)"

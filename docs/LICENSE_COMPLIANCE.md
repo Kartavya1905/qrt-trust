@@ -12,7 +12,8 @@ checked by the owner; the hackathon rules (Devpost) could not be retrieved autom
 
 ## Owner decision (2026-12-13)
 Repository stays public for hackathon eligibility. Real QNX testing continues locally. No additional real QNX
-benchmark results, kernel traces or functional-evaluation evidence are pushed until written permission is obtained.
+benchmark results, kernel traces or functional-evaluation evidence are pushed. Superseded on 2026-12-14 by QNX's answer: no public
+benchmarks at all (see below), so the evidence stays local permanently.
 No force-push, history rewrite or deletion of existing evidence without the owner's approval.
 
 ## Audit of what is already public (origin/main, 2 commits, 290 files)
