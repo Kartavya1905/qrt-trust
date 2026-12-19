@@ -16,6 +16,7 @@ A deadline result from a virtualized QNX guest can be wrong for reasons unrelate
 
 It is deterministic: no LLM and no learned model. It never turns an observed FAIL into a PASS, and missing evidence never raises confidence. Every result says that virtualized evidence is not hardware certification.
 
+
 ## Judge it in one command
 ```
 cd host && PYTHONPATH=. python3 -m qrt_trust judge          # ~10 s, writes ../judge_out/judge.html, exit 0 when all checks pass
